@@ -406,6 +406,12 @@
     will-change: transform;
   }
 
+  .bowl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 1.5rem; }
+  .bowl-item { position: relative; overflow: hidden; background: var(--warm-white); aspect-ratio: 4 / 3; }
+  .bowl-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 900px) { .bowl-grid { grid-template-columns: 1fr 1fr; } }
+  .temp-num { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 3; background: #c0392b; color: #fff; font: 600 0.75rem/1 var(--sans); padding: 0.3rem 0.5rem; letter-spacing: 0.04em; }
+
   .chess-eyebrow { margin-top: 4rem; }
   .chess-grid {
     display: grid;
@@ -858,6 +864,17 @@
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_3.jpg" alt="Lily sculpture"><span class="price-tag"><s>$650</s> Sold <a href="#contact">Enquire</a></span></div></div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_Detail.jpg" alt="Porcelain lily sculpture, detail"></div></div>
   </div>
+  <p class="section-eyebrow chess-eyebrow">Bowls</p>
+  <div class="bowl-grid">
+    <div class="bowl-item"><img src="Bowl_1.jpg" alt="Handbuilt porcelain bowl 1" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_2.jpg" alt="Handbuilt porcelain bowl 2" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_3.jpg" alt="Handbuilt porcelain bowl 3" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_4.jpg" alt="Handbuilt porcelain bowl 4" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_5.jpg" alt="Handbuilt porcelain bowl 5" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_6.jpg" alt="Handbuilt porcelain bowl 6" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_7.jpg" alt="Handbuilt porcelain bowl 7" loading="lazy"></div>
+    <div class="bowl-item"><img src="Bowl_8.jpg" alt="Handbuilt porcelain bowl 8" loading="lazy"></div>
+  </div>
   <p class="section-eyebrow chess-eyebrow">Chess sets</p>
   <div class="chess-grid">
     <div class="chess-item"><img src="Chess_White.jpg" alt="Handbuilt porcelain chess set, white with grey spots" loading="lazy"><span class="price-tag"><s>$375</s> Sold <a href="#contact">Enquire</a></span></div>
@@ -1173,5 +1190,17 @@ function showToast(msg) {
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 </script>
+<!-- TEMP-LABELS-START: remove this block when sizes are added -->
+<script>
+document.querySelectorAll('.gallery-img-wrap, .bowl-item, .chess-item').forEach((box, i) => {
+  const img = box.querySelector('img'); if (!img) return;
+  const name = decodeURIComponent((img.getAttribute('src') || '').split('?')[0]);
+  const tag = document.createElement('span');
+  tag.className = 'temp-num';
+  tag.textContent = (i + 1) + ' · ' + name;
+  box.appendChild(tag);
+});
+</script>
+<!-- TEMP-LABELS-END -->
 </body>
 </html>
