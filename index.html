@@ -81,6 +81,12 @@
 
   .nav-links a:hover { color: var(--charcoal); }
 
+  .nav-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; padding: 0; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: transform 0.2s, opacity 0.2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
   /* ── HERO ── */
   .hero {
     position: relative;
@@ -406,12 +412,6 @@
     will-change: transform;
   }
 
-  .bowl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 1.5rem; }
-  .bowl-item { position: relative; overflow: hidden; background: var(--warm-white); aspect-ratio: 4 / 3; }
-  .bowl-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (max-width: 900px) { .bowl-grid { grid-template-columns: 1fr 1fr; } }
-  .temp-num { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 3; background: #c0392b; color: #fff; font: 600 0.75rem/1 var(--sans); padding: 0.3rem 0.5rem; letter-spacing: 0.04em; }
-
   .chess-eyebrow { margin-top: 4rem; }
   .chess-grid {
     display: grid;
@@ -427,6 +427,22 @@
   }
   .chess-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 900px) { .chess-grid { grid-template-columns: 1fr; } }
+
+  .available { background: var(--warm-white); }
+  .avail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .avail-item { margin: 0; }
+  .avail-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--cream); }
+  .avail-item figcaption { display: flex; flex-direction: column; gap: 0.3rem; padding-top: 0.9rem; font-size: 0.82rem; color: var(--mid); }
+  .avail-item figcaption b { font-weight: 400; font-size: 1rem; color: var(--charcoal); }
+  .avail-buy { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--charcoal); }
+  .avail-buy a { margin-left: 0.6rem; padding-left: 0.6rem; border-left: 1px solid var(--rule); color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
+  .avail-buy a:hover { color: var(--clay-dark); }
+  @media (max-width: 900px) { .avail-grid { grid-template-columns: 1fr; } }
+
+  .price-tag { display: flex; flex-direction: column; gap: 0.25rem; max-width: calc(100% - 1.5rem); }
+  .price-tag .pt-title { font-weight: 400; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: none; }
+  .price-tag .pt-spec { font-size: 0.62rem; letter-spacing: 0.04em; text-transform: none; color: var(--mid); line-height: 1.35; }
+  .price-tag .pt-line { padding-top: 0.1rem; }
 
   .price-tag {
     position: absolute;
@@ -674,10 +690,13 @@
   /* ── MOBILE ── */
   @media (max-width: 900px) {
     nav { padding: 1.25rem 1.5rem; }
-    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.5rem 1.5rem 1.25rem; background: rgba(253,250,247,0.98); border-bottom: 0.5px solid var(--rule); }
+    .nav-links.is-open { display: flex; }
+    .nav-links a { display: block; padding: 0.95rem 0; font-size: 0.78rem; }
     section { padding: 4rem 1.5rem; }
 
-    .hero { min-height: auto; padding-top: 5.5rem; flex-direction: column; align-items: stretch; }
+    .hero { min-height: auto; padding-top: 8rem; flex-direction: column; align-items: stretch; }
     .hero-text { padding: 0 1.5rem; max-width: none; }
     .hero-image {
       display: block;
@@ -759,9 +778,11 @@
 -->
 <nav>
   <a class="nav-logo" href="#"><img src="logo.png?v=3" alt="Andrews Ceramics"></a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#process">Process</a></li>
+    <li><a href="#available">Available</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -801,7 +822,7 @@
     <div class="about-body" style="margin-top: 2rem;">
       <p>I spent most of my career on a grid — control, precision, repeatability. Porcelain doesn&rsquo;t take instruction. It sags, it cracks, it moves after you&rsquo;ve already decided it&rsquo;s finished.</p>
       <p>Nothing in this work is ever perfect. Getting comfortable with that took longer than it should have.</p>
-      <p>Each piece &mdash; bowl or lily &mdash; takes about 25 hours to coax into shape: forming, refining, and firing, at a community studio in Nashville.</p>
+      <p>Each piece &mdash; bowl or lily &mdash; takes about 25 hours to coax into shape: forming, refining, and firing, in my own studio in Nashville.</p>
     </div>
   </div>
   <div class="about-image-block">
@@ -849,6 +870,16 @@
 
 <hr class="rule">
 
+<section class="available" id="available">
+  <p class="section-eyebrow">Available now</p>
+  <h2 class="section-title">Finished bowls</h2>
+  <div class="avail-grid">
+    <figure class="avail-item"><img src="Bowl_1.jpg" alt="Handbuilt porcelain bowl" loading="lazy"><figcaption><b>Wavy bowl</b><span>Porcelain · approx. 14 × 14 in, 10 in deep</span><span class="avail-buy">Price on request <a href="#contact" data-piece="Wavy bowl, approx. 14 × 14 in, 10 in deep">Enquire</a></span></figcaption></figure>
+    <figure class="avail-item"><img src="Bowl_6.jpg" alt="Handbuilt porcelain bowl" loading="lazy"><figcaption><b>Wavy bowl</b><span>Porcelain · approx. 13 × 14 in, 10 in deep</span><span class="avail-buy">Price on request <a href="#contact" data-piece="Wavy bowl, approx. 13 × 14 in, 10 in deep">Enquire</a></span></figcaption></figure>
+    <figure class="avail-item"><img src="Bowl_7.jpg" alt="Handbuilt porcelain bowl" loading="lazy"><figcaption><b>Wavy bowl</b><span>Porcelain · approx. 11 × 10 in, 8 in deep</span><span class="avail-buy">Price on request <a href="#contact" data-piece="Wavy bowl, approx. 11 × 10 in, 8 in deep">Enquire</a></span></figcaption></figure>
+  </div>
+</section>
+
 <!-- GALLERY
      EDIT: Images → change src filenames in div.gallery-grid
 -->
@@ -857,30 +888,19 @@
   <h2 class="section-title">The Work</h2>
   <div class="gallery-grid">
     <div class="gallery-item">
-      <div class="gallery-img-wrap"><img src="Bowl_8.jpg" alt="Wavy porcelain bowl"><span class="price-tag"><s>$850</s> Sold <a href="#contact">Enquire</a></span></div>
+      <div class="gallery-img-wrap"><img src="Bowl_8.jpg" alt="Wavy porcelain bowl"><span class="price-tag"><b class="pt-title">Wavy bowl</b><span class="pt-spec">Porcelain · approx. 13 × 12 in, 10 in deep</span><span class="pt-line"><s>$850</s> Sold <a href="#contact" data-piece="Wavy bowl, approx. 13 × 12 in, 10 in deep (sold)">Enquire</a></span></span></div>
     </div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Bowl_Detail_2.jpg" alt="Bowl detail"></div></div>
-    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2.jpg?v=2" alt="Lily sculpture"><span class="price-tag"><s>$500</s> Sold <a href="#contact">Enquire</a></span></div></div>
-    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_3.jpg" alt="Lily sculpture"><span class="price-tag"><s>$650</s> Sold <a href="#contact">Enquire</a></span></div></div>
+    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2.jpg?v=2" alt="Lily sculpture"><span class="price-tag"><b class="pt-title">Lily sculpture with vase</b><span class="pt-spec">Porcelain · approx. 15 in tall including vase</span><span class="pt-line"><s>$500</s> Sold <a href="#contact" data-piece="Lily sculpture with vase, approx. 15 in tall (sold)">Enquire</a></span></span></div></div>
+    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_3.jpg" alt="Lily sculpture"><span class="price-tag"><b class="pt-title">Lily sculpture with vase</b><span class="pt-spec">Porcelain</span><span class="pt-line"><s>$650</s> Sold <a href="#contact" data-piece="Lily sculpture with vase, three lilies (sold)">Enquire</a></span></span></div></div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_Detail.jpg" alt="Porcelain lily sculpture, detail"></div></div>
-  </div>
-  <p class="section-eyebrow chess-eyebrow">Bowls</p>
-  <div class="bowl-grid">
-    <div class="bowl-item"><img src="Bowl_1.jpg" alt="Handbuilt porcelain bowl 1" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_2.jpg" alt="Handbuilt porcelain bowl 2" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_3.jpg" alt="Handbuilt porcelain bowl 3" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_4.jpg" alt="Handbuilt porcelain bowl 4" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_5.jpg" alt="Handbuilt porcelain bowl 5" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_6.jpg" alt="Handbuilt porcelain bowl 6" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_7.jpg" alt="Handbuilt porcelain bowl 7" loading="lazy"></div>
-    <div class="bowl-item"><img src="Bowl_8.jpg" alt="Handbuilt porcelain bowl 8" loading="lazy"></div>
   </div>
   <p class="section-eyebrow chess-eyebrow">Chess sets</p>
   <div class="chess-grid">
-    <div class="chess-item"><img src="Chess_White.jpg" alt="Handbuilt porcelain chess set, white with grey spots" loading="lazy"><span class="price-tag"><s>$375</s> Sold <a href="#contact">Enquire</a></span></div>
-    <div class="chess-item"><img src="Chess_Black.jpg" alt="Handbuilt porcelain chess set, grey" loading="lazy"><span class="price-tag"><s>$375</s> Sold <a href="#contact">Enquire</a></span></div>
-    <div class="chess-item"><img src="Chess_White%20Black%20SpotsSpots.jpg" alt="Handbuilt porcelain chess set, white with black spots" loading="lazy"><span class="price-tag"><s>$375</s> Sold <a href="#contact">Enquire</a></span></div>
-    <div class="chess-item"><img src="Chess_Black%20White%20Spots.jpg" alt="Handbuilt porcelain chess set, black with white spots" loading="lazy"><span class="price-tag"><s>$375</s> Sold <a href="#contact">Enquire</a></span></div>
+    <div class="chess-item"><img src="Chess_White.jpg" alt="Handbuilt porcelain chess set, white with grey spots" loading="lazy"><span class="price-tag"><b class="pt-title">Chess set, white with grey spots</b><span class="pt-spec">Porcelain · pieces approx. 1–1.5 in high · ships with chessboard</span><span class="pt-line"><s>$375</s> Sold <a href="#contact" data-piece="Chess set, white with grey spots (sold)">Enquire</a></span></span></div>
+    <div class="chess-item"><img src="Chess_Black.jpg" alt="Handbuilt porcelain chess set, grey" loading="lazy"><span class="price-tag"><b class="pt-title">Chess set, grey</b><span class="pt-spec">Porcelain · pieces approx. 1–1.5 in high · ships with chessboard</span><span class="pt-line"><s>$375</s> Sold <a href="#contact" data-piece="Chess set, grey (sold)">Enquire</a></span></span></div>
+    <div class="chess-item"><img src="Chess_White%20Black%20SpotsSpots.jpg" alt="Handbuilt porcelain chess set, white with black spots" loading="lazy"><span class="price-tag"><b class="pt-title">Chess set, white with black spots</b><span class="pt-spec">Porcelain · pieces approx. 1–1.5 in high · ships with chessboard</span><span class="pt-line"><s>$375</s> Sold <a href="#contact" data-piece="Chess set, white with black spots (sold)">Enquire</a></span></span></div>
+    <div class="chess-item"><img src="Chess_Black%20White%20Spots.jpg" alt="Handbuilt porcelain chess set, black with white spots" loading="lazy"><span class="price-tag"><b class="pt-title">Chess set, black with white spots</b><span class="pt-spec">Porcelain · pieces approx. 1–1.5 in high · ships with chessboard</span><span class="pt-line"><s>$375</s> Sold <a href="#contact" data-piece="Chess set, black with white spots (sold)">Enquire</a></span></span></div>
   </div>
   <div style="text-align: center; margin-top: 3rem;">
     <a href="https://www.instagram.com/philipandrewsceramics/" target="_blank" class="btn-outline">Follow on Instagram</a>
@@ -900,6 +920,7 @@
       <p>The collection changes constantly. If you're looking for something specific — a gift, a commission, a particular form — reach out. Most things are possible with enough lead time.</p>
       <div class="social-links">
         <a href="https://www.instagram.com/philipandrewsceramics/" target="_blank" class="social-link">Instagram</a>
+        <a href="mailto:padesign001@gmail.com" class="social-link">padesign001@gmail.com</a>
       </div>
     </div>
   </div>
@@ -978,7 +999,7 @@ const CONTENT = {
     paragraphs: [
       'I spent most of my career on a grid — control, precision, repeatability. Porcelain doesn\u2019t take instruction. It sags, it cracks, it moves after you\u2019ve already decided it\u2019s finished.',
       'Nothing in this work is ever perfect. Getting comfortable with that took longer than it should have.',
-      'Each piece \u2014 bowl or lily \u2014 takes about 25 hours to coax into shape: forming, refining, and firing, at a community studio in Nashville.',
+      'Each piece \u2014 bowl or lily \u2014 takes about 25 hours to coax into shape: forming, refining, and firing, in my own studio in Nashville.',
     ],
     stats: [],
     image: 'Bowl_Detail_1.jpg?v=2',
@@ -987,7 +1008,7 @@ const CONTENT = {
   // ── CONTACT & SOCIAL ─────────────────────────────────────
   contact: {
     intro: 'The collection changes constantly. If you\'re looking for something specific — a gift, a commission, a particular form — reach out. Most things are possible with enough lead time.',
-    email:     'hello@andrewsceramics.com',
+    email:     'padesign001@gmail.com',
     instagram: 'https://www.instagram.com/philipandrewsceramics/',
   },
 
@@ -1061,10 +1082,10 @@ async function handleContact(e) {
       form.reset();
       showToast('Message sent — thank you');
     } else {
-      showToast('Something went wrong — please email hello@andrewsceramics.com directly');
+      showToast('Something went wrong — please email ' + CONTENT.contact.email + ' directly');
     }
   } catch (err) {
-    showToast('Something went wrong — please email hello@andrewsceramics.com directly');
+    showToast('Something went wrong — please email ' + CONTENT.contact.email + ' directly');
   } finally {
     if (submitBtn) submitBtn.disabled = false;
   }
@@ -1190,17 +1211,31 @@ function showToast(msg) {
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 </script>
-<!-- TEMP-LABELS-START: remove this block when sizes are added -->
 <script>
-document.querySelectorAll('.gallery-img-wrap, .bowl-item, .chess-item').forEach((box, i) => {
-  const img = box.querySelector('img'); if (!img) return;
-  const name = decodeURIComponent((img.getAttribute('src') || '').split('?')[0]);
-  const tag = document.createElement('span');
-  tag.className = 'temp-num';
-  tag.textContent = (i + 1) + ' · ' + name;
-  box.appendChild(tag);
-});
+(function () {
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (toggle && links) {
+    const setOpen = open => { links.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+    links.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  }
+  const PREFIX = "I'd like to ask about: ";
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-piece]');
+    if (!a) return;
+    const form = document.querySelector('.contact-form');
+    if (!form) return;
+    const ta = form.querySelector('textarea[name="message"]');
+    const sel = form.querySelector('select[name="subject"]');
+    const line = PREFIX + a.dataset.piece + '.';
+    if (!ta.value.trim()) ta.value = line + '\n\n';
+    else if (ta.value.startsWith(PREFIX)) ta.value = line + ta.value.slice(ta.value.indexOf('\n'));
+    else ta.value = line + '\n\n' + ta.value;
+    if (sel && !sel.value) sel.value = 'General question';
+    setTimeout(() => { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }, 600);
+  });
+})();
 </script>
-<!-- TEMP-LABELS-END -->
 </body>
 </html>
