@@ -406,6 +406,22 @@
     will-change: transform;
   }
 
+  .chess-eyebrow { margin-top: 4rem; }
+  .chess-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    margin-top: 1.5rem;
+  }
+  .chess-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--warm-white);
+    aspect-ratio: 16 / 10;
+  }
+  .chess-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 900px) { .chess-grid { grid-template-columns: 1fr; } }
+
   .price-tag {
     position: absolute;
     left: 0.75rem;
@@ -841,6 +857,13 @@
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2.jpg?v=2" alt="Lily sculpture"><span class="price-tag"><s>$500</s> Sold <a href="#contact">Enquire</a></span></div></div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_3.jpg" alt="Lily sculpture"><span class="price-tag"><s>$650</s> Sold <a href="#contact">Enquire</a></span></div></div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_Detail.jpg" alt="Porcelain lily sculpture, detail"></div></div>
+  </div>
+  <p class="section-eyebrow chess-eyebrow">Chess sets</p>
+  <div class="chess-grid">
+    <div class="chess-item"><img src="Chess_White.jpg" alt="Handbuilt porcelain chess set, white with grey spots" loading="lazy"><span class="price-tag"><s>$800</s> Sold <a href="#contact">Enquire</a></span></div>
+    <div class="chess-item"><img src="Chess_Black.jpg" alt="Handbuilt porcelain chess set, grey" loading="lazy"><span class="price-tag"><s>$800</s> Sold <a href="#contact">Enquire</a></span></div>
+    <div class="chess-item"><img src="Chess_White%20Black%20SpotsSpots.jpg" alt="Handbuilt porcelain chess set, white with black spots" loading="lazy"><span class="price-tag"><s>$800</s> Sold <a href="#contact">Enquire</a></span></div>
+    <div class="chess-item"><img src="Chess_Black%20White%20Spots.jpg" alt="Handbuilt porcelain chess set, black with white spots" loading="lazy"><span class="price-tag"><s>$800</s> Sold <a href="#contact">Enquire</a></span></div>
   </div>
   <div style="text-align: center; margin-top: 3rem;">
     <a href="https://www.instagram.com/philipandrewsceramics/" target="_blank" class="btn-outline">Follow on Instagram</a>
