@@ -406,6 +406,20 @@
     will-change: transform;
   }
 
+  .price-tag {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    padding: 0.4rem 0.7rem;
+    background: rgba(253,250,247,0.88);
+    color: var(--charcoal);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .price-tag s { color: var(--mid); text-decoration-thickness: 1px; margin-right: 0.35rem; }
+
   .gallery-item-inner {
     aspect-ratio: 1;
     background: var(--warm-white);
@@ -819,11 +833,11 @@
   <h2 class="section-title">The Work</h2>
   <div class="gallery-grid">
     <div class="gallery-item">
-      <div class="gallery-img-wrap"><img src="Bowl_8.jpg" alt="Wavy porcelain bowl"></div>
+      <div class="gallery-img-wrap"><img src="Bowl_8.jpg" alt="Wavy porcelain bowl"><span class="price-tag"><s>$850</s> Sold</span></div>
     </div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Bowl_Detail_2.jpg" alt="Bowl detail"></div></div>
-    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2.jpg?v=2" alt="Lily sculpture"></div></div>
-    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2_2.jpg" alt="Lily sculpture"></div></div>
+    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2.jpg?v=2" alt="Lily sculpture"><span class="price-tag"><s>$500</s> Sold</span></div></div>
+    <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_2_2.jpg" alt="Lily sculpture"><span class="price-tag"><s>$650</s> Sold</span></div></div>
     <div class="gallery-item"><div class="gallery-img-wrap"><img src="Lily_Detail.jpg" alt="Porcelain lily sculpture, detail"></div></div>
   </div>
   <div style="text-align: center; margin-top: 3rem;">
